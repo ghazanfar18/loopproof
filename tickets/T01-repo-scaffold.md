@@ -3,7 +3,7 @@
 - **Priority:** P0
 - **Time box:** 30 min
 - **Phase:** Phase 0 — Setup (H+0 → H+1)
-- **Status:** todo
+- **Status:** done
 
 ## Scope
 `git init`, public GitHub repo `loopproof` (`gh repo create loopproof --public --source . --push`). TypeScript + ESM, Express 5, Vite React app in `web/`,

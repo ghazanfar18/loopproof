@@ -3,7 +3,7 @@
 - **Priority:** P0
 - **Time box:** 120 min
 - **Phase:** Phase 2 — Reviewer UI (H+10 → H+18)
-- **Status:** todo
+- **Status:** done
 
 ## Scope
 S2, SSE live updates, `shown` acks, A/R/J/K.

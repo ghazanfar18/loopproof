@@ -3,7 +3,7 @@
 - **Priority:** P0
 - **Time box:** 20 min
 - **Phase:** Phase 0 — Setup (H+0 → H+1)
-- **Status:** todo
+- **Status:** done
 
 ## Scope
 SQLite schema from TRD §3, a tiny migration runner, typed query helpers.

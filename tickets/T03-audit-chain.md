@@ -3,7 +3,7 @@
 - **Priority:** P0
 - **Time box:** 30 min
 - **Phase:** Phase 1 — Core engine (H+1 → H+10)
-- **Status:** todo
+- **Status:** done
 
 ## Scope
 `src/core/audit.ts`: append(event) with the sha256 chain, verify(sessionId). `scripts/verify_audit.ts`.

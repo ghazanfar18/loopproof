@@ -15,3 +15,13 @@ Running log: UTC timestamp · ticket · status · blockers. Resume with `prompts
   - Checkpoint C1 **blocked**: no `.env`. Missing `GEMINI_API_KEY` (or `ANTHROPIC_API_KEY`), `SANDCOVERY_API_KEY`, `WELLKNOWN_API_KEY`, `LLM_MODEL`, `SESSION_SECRET`.
 - Next: at 16:00 UTC, re-run the window check, then T01 (scaffold + `gh repo create loopproof --public`).
 - Reminder: the lablab submission (C4) is done by Ali by hand. Automating lablab.build is a disqualification risk.
+
+## 2026-12-11 14:29 UTC: build progress (pre-build authorised by Ali)
+- DONE T01-T11, T21-T26: core engine (12 mutators, LLM decoys with rule fallback, scheduler, scoring, friction, firewall, audit chain), MCP server (4 tools + prompt), REST/SSE API, report, Sandcovery + local-sim adapters, Wellknown registry. 45 tests green, tsc clean.
+- DONE T12-T17: reviewer UI verified in the browser (drill end to end, missed/caught modals, Preview effect, finished screen, report, light/dark, mobile).
+- DONE T18, T27, T37: Dockerfile, render.yaml, CI, keep-warm, demo MCP agent (verified against local server), Playwright record script (14/14 decisions, 0 console errors).
+- DONE T20/T28/T29/T30/T35 drafts: README, docs/SOURCES_VERIFIED.md, deck.pdf (13 slides, no [VERIFY] left), cover.png, SUBMISSION_FIELDS.md, voiceover.txt.
+- BLOCKED C1: no .env keys yet (Gemini, Sandcovery, Wellknown). App runs on fallbacks.
+- BLOCKED C2: Render deploy needs Ali's click. Docker image not built locally (Docker Desktop not running).
+- BLOCKED C3: voice-over recording. T19, T25 (Wellknown submit), T31 video wait on deploy/keys.
+- NEXT: at 16:00 UTC create the public GitHub repo and push (after secret scan).

@@ -3,7 +3,7 @@
 - **Priority:** P1
 - **Time box:** 90 min
 - **Phase:** Phase 4 — P1: sponsors + business value (H+22 → H+34) · feature freeze 2026-12-13 07:00 UTC
-- **Status:** todo
+- **Status:** done
 
 ## Scope
 TRD §8.3 incl. the workspace tarball, `/etc/hosts` pinning and the fs diff. UI button + result panel. Available identically for decoys.

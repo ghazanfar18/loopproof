@@ -3,7 +3,7 @@
 - **Priority:** P0
 - **Time box:** 60 min
 - **Phase:** Phase 1 — Core engine (H+1 → H+10)
-- **Status:** todo
+- **Status:** done
 
 ## Scope
 TRD §4.3 (except the P1 endpoints). Cookie sessions. Rate limit.

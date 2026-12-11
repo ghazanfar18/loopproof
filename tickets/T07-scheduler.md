@@ -3,7 +3,7 @@
 - **Priority:** P0
 - **Time box:** 45 min
 - **Phase:** Phase 1 — Core engine (H+1 → H+10)
-- **Status:** todo
+- **Status:** done
 
 ## Scope
 TRD §6.1 live mode, plus drill mode from scripted slots.

@@ -3,7 +3,7 @@
 - **Priority:** P2
 - **Time box:** —
 - **Phase:** Phase 6 — QA + hand-off (H+44 → H+47)
-- **Status:** todo
+- **Status:** done
 
 ## Scope
 GitHub Action pinging `/healthz` every 10 min until Dec 20.

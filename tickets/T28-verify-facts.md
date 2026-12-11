@@ -3,7 +3,7 @@
 - **Priority:** P0
 - **Time box:** 30 min
 - **Phase:** Phase 5 — Presentation assets (H+34 → H+44)
-- **Status:** todo
+- **Status:** done
 
 ## Scope
 open every source in `docs/01` §9, fix or drop each stat, and write `docs/SOURCES_VERIFIED.md`.

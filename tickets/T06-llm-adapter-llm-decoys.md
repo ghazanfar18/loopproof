@@ -3,7 +3,7 @@
 - **Priority:** P0
 - **Time box:** 60 min
 - **Phase:** Phase 1 — Core engine (H+1 → H+10)
-- **Status:** todo
+- **Status:** done
 
 ## Scope
 Gemini provider (confirm the model ID), JSON-schema output, 4-s timeout, zod validation, fallback to rules.

@@ -3,7 +3,7 @@
 - **Priority:** P0
 - **Time box:** 45 min
 - **Phase:** Phase 2 — Reviewer UI (H+10 → H+18)
-- **Status:** todo
+- **Status:** done
 
 ## Scope
 S5 with timeline.

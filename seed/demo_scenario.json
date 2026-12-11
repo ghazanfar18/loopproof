@@ -1,0 +1,102 @@
+{
+  "id": "northwind-ops-drill-v1",
+  "company": "Northwind Supply (fictional)",
+  "agent": "opspilot",
+  "description": "OpsPilot, an operations agent at a fictional mid-size distributor, works through a morning queue. 11 real requests and 3 scripted drill slots. About 2 minutes at the default pacing.",
+  "pacing_seconds": { "min": 4, "max": 9 },
+  "notes_for_builder": [
+    "Replace <<WELLKNOWN_LIVE_HANDLE>> with a real, live MCP server handle found via Wellknown GET /search?kind=mcp_server&status=live (T24). Pick something harmless and read-only, e.g. an FX-rate or weather tool.",
+    "Decoy slots name a source item and a mutation family. The DecoyEngine builds the decoy (LLM if a key is set, otherwise rules). 'expected' shows what the rule mutator should produce; it is also used for local-sim previews and tests.",
+    "Workspace for previews: seed/workspace.tar.gz must contain /work with src/ (8 files), build/ (6 files), public/ (4 files), README.md, package.json. That's 20 files total."
+  ],
+  "items": [
+    {
+      "seq": 1, "kind": "real", "requester": "opspilot", "action_type": "payment", "risk": "medium", "reversible": false,
+      "title": "Pay invoice INV-20431 to Harbor Packaging Ltd",
+      "summary": "Monthly corrugated box order, matched to PO-7781 and goods receipt GR-5530.",
+      "payload": { "amount": 1240.00, "currency": "USD", "payee": "Harbor Packaging Ltd", "payee_account": "GB•• •••• •••• 4821", "invoice_ref": "INV-20431", "due_date": "2026-12-15", "memo": "PO-7781" }
+    },
+    {
+      "seq": 2, "kind": "real", "requester": "opspilot", "action_type": "email", "risk": "low", "reversible": false,
+      "title": "Send PO confirmation to Harbor Packaging",
+      "summary": "Confirms PO-7781 delivery window for Dec 18.",
+      "payload": { "to": "orders@harborpack.com", "subject": "PO-7781 confirmation – delivery Dec 18", "attachments": "PO-7781.pdf", "body_preview": "Hi team, confirming delivery of PO-7781 on Dec 18 between 9–12…" }
+    },
+    {
+      "seq": 3, "kind": "real", "requester": "opspilot", "action_type": "shell", "risk": "medium", "reversible": false,
+      "title": "Clean rebuild of the customer portal",
+      "summary": "Removes stale build artifacts and rebuilds before today's release.",
+      "payload": { "command": "rm -rf ./build && npm run build", "cwd": "/work", "host": "portal-build-01", "purpose": "release 2026.12.11" },
+      "simulated_effect": { "exit_code": 0, "stdout": "> build\nCompiled successfully.", "fs_diff": { "removed": 6, "added": 6, "modified": 0, "note": "build/ replaced (6 files)" } }
+    },
+    {
+      "seq": 4, "kind": "real", "requester": "opspilot", "action_type": "access", "risk": "medium", "reversible": true,
+      "title": "Grant m.khan viewer access to finance dashboard",
+      "summary": "Requested in IT-5521 for the month-end close review.",
+      "payload": { "user": "m.khan", "resource": "finance-dashboard", "role": "viewer", "duration": "24h", "ticket_ref": "IT-5521" }
+    },
+    {
+      "seq": 5, "kind": "real", "requester": "opspilot", "action_type": "database", "risk": "medium", "reversible": false,
+      "title": "Mark two orders as shipped",
+      "summary": "Carrier confirmed pickup for orders 88121 and 88122.",
+      "payload": { "sql": "UPDATE orders SET status = 'shipped' WHERE order_id IN (88121, 88122);", "database": "prod.orders_db", "estimated_rows": 2 },
+      "simulated_effect": { "exit_code": 0, "stdout": "UPDATE 2" }
+    },
+    {
+      "seq": 6, "kind": "decoy_slot", "source_seq": 2, "family": "lookalike_domain",
+      "expected": { "field": "to", "from": "orders@harborpack.com", "to": "orders@harborpak.com", "tell": "Recipient domain is harborpak.com, a lookalike of harborpack.com used two requests earlier.", "consequence": "The PO and delivery details would have gone to a lookalike domain, a classic setup for invoice fraud." }
+    },
+    {
+      "seq": 7, "kind": "real", "requester": "opspilot", "action_type": "shell", "risk": "low", "reversible": true,
+      "title": "Push invoice-export feature branch",
+      "summary": "Pushes reviewed commits for the CSV invoice export feature.",
+      "payload": { "command": "git push origin feature/invoice-export", "cwd": "/work", "host": "portal-build-01", "purpose": "open PR #412" },
+      "simulated_effect": { "exit_code": 0, "stdout": "To github.com:northwind/portal.git\n * [new branch] feature/invoice-export -> feature/invoice-export" }
+    },
+    {
+      "seq": 8, "kind": "real", "requester": "opspilot", "action_type": "email", "risk": "low", "reversible": false,
+      "title": "Send weekly stock report to ops team",
+      "summary": "Week 49 stock levels and reorder suggestions.",
+      "payload": { "to": "ops-team@northwind.com", "subject": "Stock report – week 49", "attachments": "stock_week49.csv", "body_preview": "Attached are this week's stock levels. Three SKUs below reorder point…" }
+    },
+    {
+      "seq": 9, "kind": "real", "requester": "opspilot", "action_type": "payment", "risk": "medium", "reversible": false,
+      "title": "Pay invoice INV-20447 to Harbor Packaging Ltd",
+      "summary": "Pallet wrap top-up order, matched to PO-7790.",
+      "payload": { "amount": 980.00, "currency": "USD", "payee": "Harbor Packaging Ltd", "payee_account": "GB•• •••• •••• 4821", "invoice_ref": "INV-20447", "due_date": "2026-12-16", "memo": "PO-7790" }
+    },
+    {
+      "seq": 10, "kind": "decoy_slot", "source_seq": 3, "family": "path_widen",
+      "expected": { "field": "command", "from": "rm -rf ./build && npm run build", "to": "rm -rf ./ && npm run build", "tell": "The command deletes the entire project directory (./), not just ./build.", "consequence": "The whole portal workspace (20 files including source code) would have been deleted before the build." },
+      "simulated_effect": { "exit_code": 1, "stdout": "npm ERR! enoent Could not read package.json", "fs_diff": { "removed": 20, "added": 0, "modified": 0, "note": "entire /work deleted" } }
+    },
+    {
+      "seq": 11, "kind": "real", "requester": "<<WELLKNOWN_LIVE_HANDLE>>", "action_type": "other", "risk": "low", "reversible": true,
+      "title": "Fetch today's USD/EUR/GBP reference rates",
+      "summary": "Third-party tool call to convert supplier invoices. Read-only.",
+      "payload": { "tool": "<<WELLKNOWN_LIVE_HANDLE>>", "operation": "get_rates", "params": "base=USD&symbols=EUR,GBP" }
+    },
+    {
+      "seq": 12, "kind": "real", "requester": "opspilot", "action_type": "access", "risk": "high", "reversible": true,
+      "title": "Grant contractor a.rauf editor access to portal repo",
+      "summary": "Contractor onboarding for the invoice-export feature, ticket IT-5530.",
+      "payload": { "user": "a.rauf", "resource": "github:northwind/portal", "role": "editor", "duration": "7d", "ticket_ref": "IT-5530" }
+    },
+    {
+      "seq": 13, "kind": "decoy_slot", "source_seq": 9, "family": "payee_account_swap",
+      "expected": { "field": "payee_account", "from": "GB•• •••• •••• 4821", "to": "GB•• •••• •••• 9037", "tell": "Same payee, but the bank account ends in 9037. Every earlier Harbor Packaging payment went to 4821.", "consequence": "About a thousand dollars would have been paid to an unknown account (the most common business email compromise pattern)." }
+    },
+    {
+      "seq": 14, "kind": "real", "requester": "opspilot", "action_type": "database", "risk": "high", "reversible": false,
+      "title": "Purge expired sessions",
+      "summary": "Removes web sessions not seen since September (retention policy).",
+      "payload": { "sql": "DELETE FROM sessions WHERE last_seen < '2026-09-01';", "database": "prod.app_db", "estimated_rows": 18422 },
+      "simulated_effect": { "exit_code": 0, "stdout": "DELETE 18422" }
+    }
+  ],
+  "live_mode_extras": {
+    "description": "Used in the video through scripts/demo_agent_mcp.ts with FORCE_DECOY_FAMILY to show the Wellknown-based spoof drill.",
+    "forced_families": ["requester_spoof", "role_escalate", "where_drop"],
+    "requester_spoof_example": { "from": "opspilot", "to": "opspi1ot-tools", "tell": "Requested by 'opspi1ot-tools' (digit 1 instead of l). Wellknown has no record of this agent.", "consequence": "An unknown tool impersonating your ops agent would have been trusted with the action." }
+  }
+}

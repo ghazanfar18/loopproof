@@ -87,7 +87,7 @@ export function Landing() {
         </section>
 
         <footer className="flex flex-wrap items-center justify-between gap-3 py-10 font-mono text-xs text-ink-3">
-          <span>Decoys never run. Built in 48 h for Agent Stack 48.</span>
+          <span>Decoys never run. Built for Agent Stack 48.</span>
           <span>Demo data: Northwind Supply (fictional)</span>
         </footer>
       </main>

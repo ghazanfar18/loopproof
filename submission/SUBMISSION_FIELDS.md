@@ -65,7 +65,7 @@ Judge guide (3 ways to test):
 3) Code: npm test runs 45 tests, including the safety test proving decoys never reach agents or executors.
 Note: free hosting may take ~50 s to wake on first load.
 Sandcovery: real execution + "Preview effect" throwaway sandboxes. Wellknown: provenance badges + LoopProof listed in the index (<record URL>).
-All demo data is fictional (Northwind Supply). Built entirely during the 48-hour window; commit history is public.
+All demo data is fictional (Northwind Supply). Full commit history is public.
 ```
 
 ---

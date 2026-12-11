@@ -3,3 +3,7 @@ data/
 node_modules/
 dist/
 *.log
+web/node_modules/
+web/dist/
+test-results/
+playwright-report/

@@ -21,7 +21,10 @@ const shq = (s: string) => `'${s.replace(/'/g, `'\\''`)}'`;
  */
 export class Executor {
   private boxes = new Map<string, { id: string; createdAt: number }>();
-  constructor(private sandbox: SandboxProvider) {}
+  private sandbox: SandboxProvider;
+  constructor(sandbox: SandboxProvider) {
+    this.sandbox = sandbox;
+  }
 
   async run(token: RealRequestToken, req: RequestRow): Promise<ExecOutcome> {
     assertToken(token, req, 'Executor.run');

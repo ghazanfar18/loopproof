@@ -62,8 +62,12 @@ export interface DecisionResult {
 }
 
 export class ApprovalError extends Error {
-  constructor(public code: string, message: string, public http = 400) {
+  code: string;
+  http: number;
+  constructor(code: string, message: string, http = 400) {
     super(message);
+    this.code = code;
+    this.http = http;
   }
 }
 

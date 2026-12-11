@@ -35,7 +35,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 export const SCENARIO_PATH = path.resolve(here, '../../seed/demo_scenario.json');
 
 /** The Wellknown handle that replaces <<WELLKNOWN_LIVE_HANDLE>> (a real live MCP server found via /search, T24). */
-export const WELLKNOWN_LIVE_HANDLE = process.env.WELLKNOWN_LIVE_HANDLE ?? 'frankfurter-mcp';
+export const WELLKNOWN_LIVE_HANDLE = process.env.WELLKNOWN_LIVE_HANDLE ?? 'ecb-exchange-rates';
 
 export function loadScenario(file = SCENARIO_PATH): Scenario {
   const raw = fs.readFileSync(file, 'utf8').split('<<WELLKNOWN_LIVE_HANDLE>>').join(WELLKNOWN_LIVE_HANDLE);
@@ -53,7 +53,12 @@ export interface RunOptions {
  */
 export class ScenarioRunner {
   private bySeq = new Map<number, RequestRow>();
-  constructor(private svc: ApprovalService, private scenario: Scenario = loadScenario()) {}
+  private svc: ApprovalService;
+  private scenario: Scenario;
+  constructor(svc: ApprovalService, scenario: Scenario = loadScenario()) {
+    this.svc = svc;
+    this.scenario = scenario;
+  }
 
   get total() {
     return this.scenario.items.length;

@@ -55,7 +55,11 @@ export class GeminiProvider implements LLMProvider {
 
 export class AnthropicProvider implements LLMProvider {
   name: string;
-  constructor(private apiKey: string, private model: string) {
+  private apiKey: string;
+  private model: string;
+  constructor(apiKey: string, model: string) {
+    this.apiKey = apiKey;
+    this.model = model;
     this.name = `anthropic:${model}`;
   }
   async generateJSON<T>(system: string, user: string, jsonSchema: object, timeoutMs: number): Promise<T> {

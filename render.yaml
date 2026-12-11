@@ -1,0 +1,27 @@
+# Render Blueprint: New → Blueprint → pick this repo. Set the secret env vars in the dashboard.
+services:
+  - type: web
+    name: loopproof
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PUBLIC_BASE_URL
+        sync: false # e.g. https://loopproof.onrender.com
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+      - key: SANDCOVERY_API_KEY
+        sync: false
+      - key: SANDCOVERY_SLUG
+        value: sandcovery/2x4:cheapest
+      - key: WELLKNOWN_API_KEY
+        sync: false
+      - key: DECOY_BASE_RATE
+        value: "0.125"
+      - key: DECOY_MAX_PER_HOUR
+        value: "6"

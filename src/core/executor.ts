@@ -29,6 +29,9 @@ export class Executor {
   async run(token: RealRequestToken, req: RequestRow): Promise<ExecOutcome> {
     assertToken(token, req, 'Executor.run');
     const payload = JSON.parse(req.payload_json) as Record<string, unknown>;
+    if (req.action_type !== 'shell' && !req.simulated_effect_json) {
+      return { provider: this.sandbox.name, executed: false, exit_code: null, stdout: '', stderr: '', note: 'Approved. The agent performs this action itself.' };
+    }
     if (req.simulated_effect_json || this.sandbox.name === 'local-sim') {
       const eff = req.simulated_effect_json ? (JSON.parse(req.simulated_effect_json) as { exit_code: number; stdout: string }) : null;
       return {

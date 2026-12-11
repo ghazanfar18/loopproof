@@ -126,7 +126,7 @@ export const api = {
     call<{ session_id: string; mode: string; mcp_url: string; agent_token?: string }>('POST', '/api/sessions', { mode, reviewer_name }),
   session: () => call<SessionInfo>('GET', '/api/session'),
   consent: () => call<{ consent_at: string }>('POST', '/api/sessions/consent'),
-  startDrill: () => call<{ started: boolean; items: number }>('POST', '/api/drill/start'),
+  startDrill: (pace?: string | null) => call<{ started: boolean; items: number }>('POST', `/api/drill/start${pace ? `?pace=${encodeURIComponent(pace)}` : ''}`),
   requests: (status = 'pending') => call<{ requests: Card[] }>('GET', `/api/requests?status=${status}`),
   shown: (id: string) => call<void>('POST', `/api/requests/${id}/shown`),
   decide: (id: string, decision: 'approve' | 'reject', confirm_text?: string, note?: string) =>

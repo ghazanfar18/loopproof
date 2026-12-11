@@ -101,7 +101,7 @@ export function Review() {
     setConsentBusy(true);
     try {
       await api.consent();
-      if (session?.mode === 'drill') await api.startDrill().catch(() => undefined);
+      if (session?.mode === 'drill') await api.startDrill(new URLSearchParams(location.search).get('pace')).catch(() => undefined);
       await load();
     } finally {
       setConsentBusy(false);

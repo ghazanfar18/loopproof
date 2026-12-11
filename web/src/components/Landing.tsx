@@ -12,7 +12,7 @@ export function Landing() {
     setErr('');
     try {
       await api.createSession('drill');
-      navigate('/review');
+      navigate('/review' + location.search);
     } catch (e) {
       setErr((e as Error).message || 'Could not start a drill. Try again.');
       setBusy(false);

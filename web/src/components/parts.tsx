@@ -59,7 +59,7 @@ export function ProvenanceBadge({ requester, compact = false }: { requester: str
         {!compact && (p ? p.label : 'Checking registry')}
       </button>
       {open && p && (
-        <span role="tooltip" className="anim-pop absolute left-0 top-7 z-40 w-72 rounded-2xl border border-line bg-surface p-3 text-left text-xs leading-relaxed text-ink-2 shadow-lift">
+        <span role="tooltip" className="anim-pop absolute right-0 top-7 z-40 w-72 rounded-2xl border border-line bg-surface p-3 text-left text-xs leading-relaxed text-ink-2 shadow-lift">
           <span className="block font-medium text-ink">{p.name ?? requester}</span>
           <span className="block">
             {p.label}

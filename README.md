@@ -8,7 +8,7 @@ LoopProof is an MCP approval gateway. Your agent asks LoopProof before it pays a
 
 - **Live demo:** https://loopproof-production.up.railway.app (free hosting, may take a moment to wake)
 - **Wellknown listing:** https://wellknown.network/agents/loopproof (self-submitted)
-- **Video:** _added after recording_ · **Deck:** [submission/deck.pdf](submission/deck.pdf)
+- **Video:** [submission/video.mp4](submission/video.mp4) · **Deck:** [submission/deck.pdf](submission/deck.pdf)
 - Built for **AGENT STACK 48** (lablab.build), tracks: Tools & Toolkits for AI Agents, Human+Tech Week.
 
 ## Why

@@ -20,7 +20,8 @@
     "postinstall": "npm install --prefix web --no-audit --no-fund",
     "record": "node scripts/record_demo.ts",
     "cover": "node scripts/make_cover.ts",
-    "deck": "node scripts/deck_pdf.ts"
+    "deck": "node scripts/deck_pdf.ts",
+    "video": "node scripts/make_video.ts"
   },
   "dependencies": {
     "@google/genai": "^3.9.0",

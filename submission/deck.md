@@ -105,9 +105,9 @@ Missed drill → instant, specific feedback + friction · **Preview effect** run
 | | How LoopProof uses it |
 |---|---|
 | **MCP** | Streamable HTTP server: `request_approval`, `wait_for_decision`, `get_oversight_status` |
-| **Sandcovery** | Approved commands run in sandboxes · **Preview effect** dry-runs real *and* decoy requests in throwaway sandboxes |
+| **Sandcovery** | Adapter for running approved commands and **Preview effect** in throwaway sandboxes (demo uses a local simulator) |
 | **Wellknown** | Requester provenance badge on every card · LoopProof listed in the index |
-| **Gemini** | Context-aware near-miss decoys with schema validation and rule fallback |
+| **Gemini** | Optional context-aware decoys with schema validation (demo uses 12 rule mutators) |
 
 ---
 
@@ -151,7 +151,7 @@ Land with developers (one MCP line), expand with compliance.
 - **30 days:** Slack/Teams approvals · team dashboard · approvals bound to request hashes (anti-"Loopjacking") · LangGraph / OpenAI Agents SDK wrappers
 - **90 days:** pilots with 3 agent-deploying teams · calibrated drill difficulty per reviewer
 
-**Try the 2-minute drill:** LIVE_URL
+**Try the 2-minute drill:** loopproof-production.up.railway.app
 **Code:** github.com/ghazanfar18/loopproof
 
 <span class="muted">Decoys never run. Missing one costs a lesson, not an incident.</span>

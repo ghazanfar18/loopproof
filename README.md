@@ -6,7 +6,8 @@ LoopProof is an MCP approval gateway. Your agent asks LoopProof before it pays a
 
 ![Missed drill: the lookalike domain](submission/shots/03_missed.png)
 
-- **Live demo:** _added at deploy_ (free hosting can take ~50 s to wake)
+- **Live demo:** https://loopproof-production.up.railway.app (free hosting, may take a moment to wake)
+- **Wellknown listing:** https://wellknown.network/agents/loopproof (self-submitted)
 - **Video:** _added after recording_ · **Deck:** [submission/deck.pdf](submission/deck.pdf)
 - Built for **AGENT STACK 48** (lablab.build), tracks: Tools & Toolkits for AI Agents, Human+Tech Week.
 
@@ -25,21 +26,21 @@ Approval tools record *what* was clicked. None of them tell you *whether anyone 
 1. **2-minute drill.** Open the live URL → **Try the 2-minute drill**. A fictional ops agent ("OpsPilot" at Northwind Supply) sends 14 requests; 3 are drills. No login. At the end you get your score, what each drill changed, and a downloadable Oversight Report.
 2. **Your own agent.** Open `/connect`, create a session, then:
    ```bash
-   claude mcp add --transport http loopproof https://<live>/mcp --header "Authorization: Bearer <token>"
+   claude mcp add --transport http loopproof https://loopproof-production.up.railway.app/mcp --header "Authorization: Bearer <token>"
    ```
-   Ask the agent to do something consequential and decide it in the inbox tab. Or run the bundled MCP client: `MCP_URL=https://<live>/mcp LP_TOKEN=<token> npm run demo-agent`.
+   Ask the agent to do something consequential and decide it in the inbox tab. Or run the bundled MCP client: `MCP_URL=https://loopproof-production.up.railway.app/mcp LP_TOKEN=<token> npm run demo-agent`.
 3. **Code.** `npm test` runs 45 tests, including the property test that 200 random sessions never hand a drill to the agent or the executor.
 
 ## What it does
 
 | | |
 |---|---|
-| **Near-miss drills** | 12 mutation families: lookalike domain, amount ×10, payee account swap, `rm -rf ./build` → `./`, viewer → admin, dropped `WHERE`, exfil pipe, wider scope, requester spoof, and more. Gemini proposes context-aware drills; the engine validates them (exactly one changed key field, allowlisted hosts) and falls back to deterministic rules. |
+| **Near-miss drills** | 12 mutation families: lookalike domain, amount ×10, payee account swap, `rm -rf ./build` → `./`, viewer → admin, dropped `WHERE`, exfil pipe, wider scope, requester spoof, and more. With a key, Gemini can propose context-aware drills; the engine validates them (exactly one changed key field, allowlisted hosts) and falls back to deterministic rules. |
 | **Indistinguishable** | Same card, same requester, same Preview button. The browser never gets a field that tells drills apart until after the decision. |
 | **Adaptive scheduling** | Drill rate rises with fatigue signals (rushed decisions, long approve streaks), never two in a row, capped per hour, opt-in consent first. |
 | **Friction that respects agency** | Miss a drill → L1 minimum dwell → L2 type the key field to confirm → L3 short pause. Never auto-decides. Steps back down as catches come in. |
 | **Agent feedback** | `get_oversight_status` tells the agent when the reviewer is degraded so it can batch or slow down. |
-| **Preview effect** | Dry-runs a shell request in a throwaway **Sandcovery** sandbox (network denied) and shows the file diff. Works on drills too, so previewing never gives a drill away. Local simulator fallback without a key. |
+| **Preview effect** | Dry-runs a shell request in a throwaway **Sandcovery** sandbox (network denied) and shows the file diff. Works on drills too, so previewing never gives a drill away. Without a key it uses a local simulator, which is what the live demo runs. |
 | **Provenance** | Every requester is looked up in the **Wellknown** agent index: "Verified live" vs "Unknown to registry". LoopProof publishes its own agent card and can submit itself to the index. |
 | **Evidence** | Hash-chained audit log (`npm run verify-audit`) and an Oversight Effectiveness Report (JSON + printable HTML): catch rate with an 80% credible interval, decision time vs reading time, friction timeline, consent record, mapped to EU AI Act Art. 14(4). |
 
@@ -76,7 +77,7 @@ npm start            # http://localhost:8080
 
 Works with no keys (rule-based drills, local sandbox simulator, anonymous Wellknown lookups). Copy `.env.example` to `.env` to add `GEMINI_API_KEY` + `LLM_MODEL`, `SANDCOVERY_API_KEY`, `WELLKNOWN_API_KEY`. Dev mode with hot reload: `npm run dev`.
 
-Deploy: the repo has a `Dockerfile` and a Render Blueprint (`render.yaml`).
+Deploy: the live demo runs on Railway from the `Dockerfile`. A Render Blueprint (`render.yaml`) is included too.
 
 ### MCP tools
 
@@ -95,6 +96,7 @@ Reviewers opt in before any drill (logged). Drills are revealed right after each
 
 ## Limitations
 
+- The live demo runs without API keys: drills come from the rule mutators and previews from the local simulator. The Sandcovery and Gemini adapters are written from the vendors' docs but have not been run against the live services yet.
 - Single-reviewer sessions; no team dashboard yet.
 - Preview runs real commands only for shell requests; other types show the recorded or "not available" effect.
 - The catch-rate interval is wide with only a few drills, and the report says so.

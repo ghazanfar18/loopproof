@@ -1,0 +1,88 @@
+{
+  "submitted_at": "2026-12-13T13:09:46.685Z",
+  "request": {
+    "manifest": {
+      "name": "LoopProof",
+      "kind": "mcp_server",
+      "summary": "MCP approval gateway that slips harmless near-miss decoys into an agent’s approval queue to prove human oversight is real.",
+      "description": "LoopProof is an MCP approval gateway for AI agents. Agents request human approval for consequential actions; LoopProof occasionally injects harmless near-miss decoys (never executed) to measure whether human oversight is still real, adds friction when attention drops, and exports a hash-chained oversight report.",
+      "homepage": "https://loopproof-production.up.railway.app",
+      "repository": "https://github.com/ghazanfar18/loopproof",
+      "publisher": {
+        "name": "LoopProof",
+        "url": "https://loopproof-production.up.railway.app"
+      },
+      "protocols": [
+        "mcp"
+      ],
+      "tags": [
+        "human-in-the-loop",
+        "approval",
+        "oversight",
+        "safety",
+        "mcp"
+      ],
+      "endpoints": [
+        {
+          "url": "https://loopproof-production.up.railway.app/mcp",
+          "type": "mcp_streamable_http",
+          "auth": "bearer"
+        }
+      ],
+      "pricing": {
+        "model": "free"
+      },
+      "skills": [
+        {
+          "name": "request_approval",
+          "description": "Ask a human to approve one consequential action (payment, email, shell, access, database).",
+          "tags": [
+            "approval",
+            "human-in-the-loop"
+          ]
+        },
+        {
+          "name": "wait_for_decision",
+          "description": "Long-poll for the reviewer decision on a request.",
+          "tags": [
+            "approval"
+          ]
+        },
+        {
+          "name": "get_oversight_status",
+          "description": "Reviewer attention (good/degraded/poor), friction level and pacing guidance.",
+          "tags": [
+            "oversight",
+            "safety"
+          ]
+        },
+        {
+          "name": "list_my_requests",
+          "description": "List approval requests created with this token.",
+          "tags": [
+            "approval"
+          ]
+        }
+      ]
+    }
+  },
+  "status": 200,
+  "response": {
+    "status": "accepted",
+    "agent": {
+      "id": "ag_4w53pm4m84d9",
+      "handle": "loopproof",
+      "url": "https://wellknown.network/agents/loopproof"
+    },
+    "provenance": "self_submission",
+    "verified": false,
+    "claimUrl": "https://wellknown.network/agents/loopproof/claim",
+    "note": "Record created from your submission. It is labelled unverified until the publisher proves control via a claim.",
+    "observed": {
+      "status": "live",
+      "statusReason": "Responded 0s ago.",
+      "probed": 1,
+      "ok": 1
+    }
+  }
+}

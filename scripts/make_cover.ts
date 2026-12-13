@@ -25,7 +25,7 @@ p{margin-top:40px;font-size:32px;line-height:1.4;color:#3b3f48;max-width:620px}
  <div class="eye">HUMAN OVERSIGHT FOR AI AGENTS</div>
  <h1>Can you spot<br>the <span class="hl">fake?</span></h1>
  <p>Fire drills for the humans who approve AI agents. Near-miss decoys that never run.</p>
- <div class="foot">MCP · Sandcovery · Wellknown · Gemini</div>
+ <div class="foot">MCP approval gateway · Agent Stack 48</div>
 </div>
 <div class="r"><img src="data:image/png;base64,${shot}"></div>
 </body></html>`;

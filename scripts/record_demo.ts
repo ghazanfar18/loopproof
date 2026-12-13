@@ -32,7 +32,13 @@ const errors: string[] = [];
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
 page.on('pageerror', (e) => errors.push(e.message));
 
-const shot = (name: string) => page.screenshot({ path: path.join(shots, `${name}.png`) });
+const t0 = Date.now();
+const marks: Record<string, number> = {};
+// With --video we only note timestamps (used by make_video.ts); otherwise we save a screenshot.
+const shot = async (name: string) => {
+  marks[name] = (Date.now() - t0) / 1000;
+  if (!video) await page.screenshot({ path: path.join(shots, `${name}.png`) });
+};
 const pause = (ms: number) => page.waitForTimeout(fast ? Math.min(ms, 300) : ms);
 
 interface C { id: string; title: string; payload: Record<string, unknown>; confirm: { value: string } }
@@ -114,7 +120,7 @@ await shot('08_finished');
 const reportPage = await ctx.newPage();
 await reportPage.goto(base + '/api/report?format=html');
 await reportPage.waitForTimeout(800);
-await reportPage.screenshot({ path: path.join(shots, '09_report.png') });
+if (!video) await reportPage.screenshot({ path: path.join(shots, '09_report.png') });
 await reportPage.close();
 
 await page.goto(base + '/connect');
@@ -127,7 +133,12 @@ await page.evaluate(() => {
 await pause(1200);
 await shot('10_connect');
 
+const recorded = video ? await page.video()?.path() : undefined;
 await ctx.close();
 await browser.close();
+if (recorded) {
+  fs.renameSync(recorded, path.join(clips, 'drill.webm'));
+  fs.writeFileSync(path.join(clips, 'marks.json'), JSON.stringify(marks, null, 2));
+}
 console.log(JSON.stringify({ decided, shots: fs.readdirSync(shots), errors }, null, 2));
 if (errors.length) process.exit(1);

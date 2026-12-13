@@ -7,16 +7,16 @@ Row 02  (0:15–0:35)
 Look again. That's not your supplier's domain. Every AI agent has an Approve button, and after the fiftieth prompt, people stop reading. LoopProof checks that someone is still reading.
 
 Row 03  (0:35–1:05)
-Human-in-the-loop is the main safety control for agents that move money, send email and run commands. But research shows approvals decay into rubber-stamping, and the EU AI Act explicitly calls out automation bias. Today, no approval tool can tell you whether the human is actually paying attention.
+Human-in-the-loop is the main safety control for agents that move money, send email and run commands. But research shows approvals decay into rubber-stamping, and the EU AI Act explicitly calls out automation bias. We found no approval tool that can tell you whether the human is actually paying attention.
 
 Row 04  (1:05–1:25)
 Airports solved this decades ago. Screening machines project fake threats onto real bags, so screeners stay sharp and management can measure it. LoopProof does that for AI agents.
 
 Row 05  (1:25–2:45)
-Here's OpsPilot, an ops agent at a fictional distributor, sending requests through LoopProof. Most are real. A few are drills: copies of recent real requests with exactly one dangerous change. They look identical. I'll rush this email… and LoopProof catches it. It was never sent. It shows me exactly what changed, and because I rushed, it adds a bit of friction. Next drill: a cleanup command. I'm not sure, so I click Preview effect. LoopProof runs it in a throwaway Sandcovery sandbox: the real request deletes the build folder, this one deletes the whole project. Rejected. My Oversight Health updates live.
+Here's OpsPilot, an ops agent at a fictional distributor, sending requests through LoopProof. Most are real. A few are drills: copies of recent real requests with exactly one dangerous change. They look identical. I'll rush this email… and LoopProof catches it. It was never sent. It shows me exactly what changed, and because I rushed, it adds a bit of friction. Next drill: a cleanup command. I'm not sure, so I click Preview effect. LoopProof dry-runs it in a simulated workspace: the real request deletes the build folder, this one deletes the whole project. Rejected. My Oversight Health updates live.
 
 Row 06  (2:45–3:15)
-LoopProof also checks who is asking. Every requester is looked up in the Wellknown index. A live, verified tool gets a green badge. An impostor called 'opspi1ot-tools' gets flagged as unknown, and that's one of our drills too.
+LoopProof also checks who is asking. Every requester is looked up in the Wellknown index. A tool that index has seen live gets a green badge. Anything it has never seen is marked unknown, so a lookalike name stands out.
 
 Row 07  (3:15–3:40)
 It's an MCP server, so any agent can use it: Claude Code, your own agents, any framework. Agents also get a signal back. When the reviewer's attention drops, the agent is told to batch or slow down. Decoys never reach the agent and never execute. That's enforced in code and covered by tests.
@@ -25,7 +25,7 @@ Row 08  (3:40–4:00)
 At the end, reviewers see how they did, and compliance teams get an Oversight Effectiveness Report: catch rate with confidence, decision times, friction events, consent, all on a tamper-evident hash-chained log.
 
 Row 09  (4:00–4:25)
-Who buys this? Every team putting agents into production with approval gates, and every compliance team that has to prove human oversight works. Approval tools record the click. Security scanners test the tools. LoopProof is the first to test the human. Next: Slack and Teams approvals, team dashboards, and approvals bound to request hashes.
+Who buys this? Every team putting agents into production with approval gates, and every compliance team that has to prove human oversight works. Approval tools record the click. Security scanners test the tools. LoopProof tests the human. Next: Slack and Teams approvals, team dashboards, and approvals bound to request hashes.
 
 Row 10  (4:25–4:35)
 LoopProof. Prove your human is still in the loop. Try the drill yourself at the link below.

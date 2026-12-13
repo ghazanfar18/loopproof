@@ -1,6 +1,6 @@
 # LoopProof: lablab submission fields (Ali pastes these by hand)
 
-Still to fill after deploy and recording: `<app>` (live Render URL), `<video URL>`, `<record URL>` (Wellknown listing).
+Still to fill: `<video URL>`, only if the form wants a link instead of a file.
 Check character counts against the live form; if a field is shorter, trim from the end of each paragraph.
 **Ali submits by hand.** Never automate the form.
 
@@ -14,13 +14,13 @@ Check character counts against the live form; if a field is shorter, trim from t
 
 ### Long Description
 ```
-Every AI agent that moves money, sends email or runs commands has an Approve button, and after the fiftieth prompt people stop reading. Approval gates are the main safety control for agents, and the EU AI Act (Art. 14) explicitly names automation bias, yet no approval tool can tell whether the human is actually paying attention.
+Every AI agent that moves money, sends email or runs commands has an Approve button, and after the fiftieth prompt people stop reading. Approval gates are the main safety control for agents, and the EU AI Act (Art. 14) explicitly names automation bias, yet we found no approval tool that can tell whether the human is actually paying attention.
 
 LoopProof is Threat Image Projection for AI agents. Airports project fake threats onto real X-ray bags to keep screeners alert; LoopProof does the same for agent approvals. It is an MCP server any agent can use (request_approval, wait_for_decision, get_oversight_status). Now and then it inserts a near-miss decoy: a copy of a recent real request with exactly one dangerous change, such as a lookalike email domain, an amount ×10, rm -rf ./ instead of ./build, viewer→admin, a missing WHERE clause, a swapped bank account or a spoofed requester. Decoys look identical to real requests and are never executed or forwarded to the agent (enforced in code and property-tested).
 
 When a reviewer catches a drill they get instant confirmation. When they miss one they see exactly what changed and what would have happened, and LoopProof raises friction (minimum dwell → type-to-confirm → pause) while telling the agent to batch or slow down. The human always decides. A live Oversight Health score (Beta-posterior catch rate with credible interval, rushed-decision ratio, approve streaks) and a tamper-evident hash-chained log produce a one-click Oversight Effectiveness Report mapped to EU AI Act Art. 14(4).
 
-Partner tech: Sandcovery runs approved commands and powers "Preview effect", which dry-runs any request (real or decoy) in a throwaway sandbox so reviewers can see the effect instead of guessing. Wellknown supplies a provenance badge for every requester (verified live vs unknown) and indexes LoopProof itself. Gemini generates context-aware decoys with schema validation and a deterministic rule fallback.
+Partner tech: Wellknown supplies a live provenance badge for every requester (verified live vs unknown), and LoopProof is listed in its index. "Preview effect" dry-runs shell requests, real or decoy, so reviewers see the effect instead of guessing. The repo includes adapters for Sandcovery sandboxes and Gemini-written decoys; both need API keys, and the public demo runs without them, using the built-in simulator and 12 rule-based mutators.
 
 Try it: open the live demo, click "Try the 2-minute drill", and see if you catch all three fakes. Or connect your own agent (Claude Code, any MCP client) with one command.
 
@@ -34,7 +34,8 @@ Choose the closest available options, e.g.: `AI Agents`, `Developer Tools`, `Sec
 `Tools & Toolkits for AI Agents` + `Human+Tech Week` (if multi-select; otherwise Tools & Toolkits).
 
 ### Technologies Used
-`Model Context Protocol (MCP)`, `Sandcovery`, `Wellknown`, `Google Gemini`, `TypeScript`, `Node.js`, `Express`, `React`, `Vite`, `Tailwind CSS`, `SQLite`, `Playwright`, `Docker`, `Render`
+`Model Context Protocol (MCP)`, `Wellknown`, `TypeScript`, `Node.js`, `Express`, `React`, `Vite`, `Tailwind CSS`, `SQLite`, `Playwright`, `Docker`, `Railway`
+(Sandcovery and Gemini adapters are in the code but not active in the demo; only tag them if you add the keys.)
 (Pick from the form's list. Add custom tags where allowed.)
 
 ### Cover Image
@@ -50,21 +51,21 @@ Choose the closest available options, e.g.: `AI Agents`, `Developer Tools`, `Sec
 `https://github.com/ghazanfar18/loopproof` (public)
 
 ### Demo Application Platform
-`Render` (web app + public MCP endpoint)
+`Railway` (web app + public MCP endpoint)
 
 ### Demo Application URL
-`https://<app>.onrender.com`
+`https://loopproof-production.up.railway.app`
 
 ### Additional Information
 ```
 Judge guide (3 ways to test):
 1) 2-minute drill: open the demo URL → "Try the 2-minute drill". 14 requests from a simulated ops agent, 3 are drills. No login.
 2) Real agent: on /connect get a token, then run:
-   claude mcp add --transport http loopproof https://<app>.onrender.com/mcp --header "Authorization: Bearer <token>"
+   claude mcp add --transport http loopproof https://loopproof-production.up.railway.app/mcp --header "Authorization: Bearer <token>"
    Ask the agent to do something consequential; approve/reject it in the inbox tab.
 3) Code: npm test runs 45 tests, including the safety test proving decoys never reach agents or executors.
-Note: free hosting may take ~50 s to wake on first load.
-Sandcovery: real execution + "Preview effect" throwaway sandboxes. Wellknown: provenance badges + LoopProof listed in the index (<record URL>).
+Note: free hosting may take a moment to wake on first load.
+Wellknown: live provenance badges, and LoopProof is listed at https://wellknown.network/agents/loopproof (self-submitted). Sandcovery and Gemini adapters are included but not active in the demo (no keys); it uses a local simulator and rule-based decoys.
 All demo data is fictional (Northwind Supply). Full commit history is public.
 ```
 

@@ -12,19 +12,19 @@ Check character counts against the live form; if a field is shorter, trim from t
 ### Short Description (≈190 chars)
 `An MCP approval gateway that slips harmless near-miss decoys into an AI agent's approval queue to prove reviewers are really reading. Decoys never run; misses add friction and audit evidence.`
 
-### Long Description
+### Long Description (form limit: 600-2000 characters)
 ```
-Every AI agent that moves money, sends email or runs commands has an Approve button, and after the fiftieth prompt people stop reading. Approval gates are the main safety control for agents, and the EU AI Act (Art. 14) explicitly names automation bias, yet we found no approval tool that can tell whether the human is actually paying attention.
+Every AI agent that moves money, sends email or runs commands has an Approve button, and after the fiftieth prompt people stop reading. The EU AI Act (Art. 14) names this risk, automation bias, yet we found no approval tool that can tell whether the human is paying attention.
 
-LoopProof is Threat Image Projection for AI agents. Airports project fake threats onto real X-ray bags to keep screeners alert; LoopProof does the same for agent approvals. It is an MCP server any agent can use (request_approval, wait_for_decision, get_oversight_status). Now and then it inserts a near-miss decoy: a copy of a recent real request with exactly one dangerous change, such as a lookalike email domain, an amount ×10, rm -rf ./ instead of ./build, viewer→admin, a missing WHERE clause, a swapped bank account or a spoofed requester. Decoys look identical to real requests and are never executed or forwarded to the agent (enforced in code and property-tested).
+LoopProof is fire drills for AI approvals. Airports project fake threats onto X-ray screens to keep screeners alert; LoopProof does the same for agent approvals. It is an MCP server any agent can use. Now and then it adds a near-miss decoy: a copy of a recent real request with exactly one dangerous change, such as a lookalike email domain, an amount x10, rm -rf ./ instead of ./build, or a swapped bank account. Decoys look identical to real requests and are never executed or sent to the agent (enforced in code and tested).
 
-When a reviewer catches a drill they get instant confirmation. When they miss one they see exactly what changed and what would have happened, and LoopProof raises friction (minimum dwell → type-to-confirm → pause) while telling the agent to batch or slow down. The human always decides. A live Oversight Health score (Beta-posterior catch rate with credible interval, rushed-decision ratio, approve streaks) and a tamper-evident hash-chained log produce a one-click Oversight Effectiveness Report mapped to EU AI Act Art. 14(4).
+Catch a drill and you get instant confirmation. Miss one and you see exactly what changed. LoopProof then adds friction (slow down, type to confirm, pause) and tells the agent to slow down. The human always decides. A live Oversight Health score and a tamper-evident log produce an Oversight Report mapped to EU AI Act Art. 14(4).
 
-Partner tech: Wellknown supplies a live provenance badge for every requester (verified live vs unknown), and LoopProof is listed in its index. "Preview effect" dry-runs shell requests, real or decoy, so reviewers see the effect instead of guessing. The repo includes adapters for Sandcovery sandboxes and Gemini-written decoys; both need API keys, and the public demo runs without them, using the built-in simulator and 12 rule-based mutators.
+Partner tech: Wellknown gives every requester a live provenance badge, and LoopProof is listed in its index. "Preview effect" dry-runs shell requests so reviewers see the result first. Adapters for Sandcovery and Gemini are in the repo but need API keys; the public demo uses a built-in simulator and 12 rule-based mutators.
 
-Try it: open the live demo, click "Try the 2-minute drill", and see if you catch all three fakes. Or connect your own agent (Claude Code, any MCP client) with one command.
+Try it: open the demo, click "Try the 2-minute drill" and see if you catch all three fakes. Or connect your own agent with one command.
 
-Business: open-source core; Team plan per reviewer; Compliance plan for oversight evidence. Approval tools record the click and scanners test the tools; LoopProof tests the human.
+Business: open-source core, a Team plan per reviewer, and a Compliance plan for oversight evidence. Approval tools record the click. LoopProof tests the human.
 ```
 
 ### Categories

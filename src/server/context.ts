@@ -38,7 +38,7 @@ export function createContext(
     scheduler: schedulerConfigFromEnv(env),
     forcedFamily: forced,
   });
-  const publicBaseUrl = (env.PUBLIC_BASE_URL || `http://localhost:${env.PORT || 8080}`).replace(/\/$/, '');
+  const publicBaseUrl = (env.PUBLIC_BASE_URL || env.RENDER_EXTERNAL_URL || `http://localhost:${env.PORT || 8080}`).replace(/\/$/, '');
   log.info({ msg: 'providers', llm: llm.name, sandbox: sandbox.name, registry: registry.name, forced_family: forced ?? null });
   return { db, svc, llm, sandbox, registry, publicBaseUrl, env };
 }

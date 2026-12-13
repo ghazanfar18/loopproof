@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import { rateLimit } from 'express-rate-limit';
@@ -38,7 +39,7 @@ export function createApp(ctx: AppContext) {
   app.use(mcpRouter(ctx));
 
   // Reviewer API: same-origin, cookie session.
-  app.use('/api', limiter, express.json({ limit: '64kb' }), cookieParser(ctx.env.SESSION_SECRET || 'dev-secret-change-me'), apiRouter(ctx));
+  app.use('/api', limiter, express.json({ limit: '64kb' }), cookieParser(ctx.env.SESSION_SECRET || randomBytes(32).toString('hex')), apiRouter(ctx));
 
   // Discovery cards (Wellknown, A2A, MCP registries).
   app.get('/.well-known/agent-card.json', (_req, res) => {

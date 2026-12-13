@@ -29,6 +29,6 @@ Running log: UTC timestamp · ticket · status · blockers. Resume with `prompts
 ## 2026-12-13 13:16 UTC: deployed, submission pack ready
 - DONE T19: live on Railway at https://loopproof-production.up.railway.app (Render asked for a card). Full drill 14/14 with 0 console errors, MCP client round trip OK, bad token 401.
 - DONE T25: listed at https://wellknown.network/agents/loopproof (self-submitted, unverified until claimed).
-- DONE T31 (captions only): submission/video.mp4, 3:36, no narration yet. Drop audio in submission/vo/ and run npm run video.
+- DONE T31: submission/video.mp4, 3:35, captions plus Kokoro af_heart narration (synthetic voice, generated locally).
 - NOT DONE: Sandcovery and Gemini have never been run live (no keys). README and submission text say so.
 - NEXT: Ali submits the lablab form by hand before 15:00 UTC.
